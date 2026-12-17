@@ -6,6 +6,7 @@
 - Xem phiếu quá hạn trên bản sao dữ liệu: `node scripts/try.js overdue`
 - Thử mượn sách trên bản sao dữ liệu: `node scripts/try.js borrow S03 BD05`
 - Thử trả sách trên bản sao dữ liệu: `node scripts/try.js return PM004`
+- Tìm sách không dấu theo tên hoặc tác giả: `node scripts/try.js search mang`
 
 ## Cấu trúc thư mục
 - `src/app.js`: điểm khởi chạy CLI, hàm `run(params)` trả `{ code, lines, errors }` và khối `USAGE`

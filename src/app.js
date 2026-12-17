@@ -4,6 +4,7 @@ const { listBooks } = require('./books');
 const { borrowBook } = require('./borrow');
 const { returnBook } = require('./return');
 const { listOverdue } = require('./overdue');
+const { searchBooks } = require('./search');
 
 const USAGE = [
   'Cách dùng:',
@@ -11,6 +12,7 @@ const USAGE = [
   '  node src/app.js borrow <mã sách> <mã bạn đọc>   tạo phiếu mượn, hạn trả sau 14 ngày',
   '  node src/app.js return <mã phiếu>               trả sách',
   '  node src/app.js overdue                         phiếu quá hạn chưa trả',
+  '  node src/app.js search <từ khóa>                tìm sách theo tên hoặc tác giả',
 ];
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['borrow', 'S03', 'BD05'].
@@ -22,6 +24,7 @@ function run(params) {
   if (command === 'borrow') return borrowBook(params.slice(1));
   if (command === 'return') return returnBook(params.slice(1));
   if (command === 'overdue') return listOverdue();
+  if (command === 'search') return searchBooks(params.slice(1));
   return { code: 1, errors: USAGE };
 }
 
