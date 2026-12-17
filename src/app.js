@@ -1,5 +1,7 @@
 // Thư viện câu lạc bộ đọc sách. Chạy: node src/app.js <lệnh> [tham số]
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
+const { listBooks } = require('./books');
+
 const USAGE = [
   'Cách dùng:',
   '  node src/app.js books                           danh sách sách và số bản còn',
@@ -12,6 +14,8 @@ const USAGE = [
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.
 // Chưa làm lệnh nào: lệnh nào cũng trả cách dùng, mã thoát 1.
 function run(params) {
+  const command = params[0];
+  if (command === 'books') return listBooks();
   return { code: 1, errors: USAGE };
 }
 
