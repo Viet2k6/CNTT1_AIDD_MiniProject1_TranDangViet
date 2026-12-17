@@ -2,6 +2,7 @@
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
 const { listBooks } = require('./books');
 const { borrowBook } = require('./borrow');
+const { returnBook } = require('./return');
 
 const USAGE = [
   'Cách dùng:',
@@ -18,6 +19,7 @@ function run(params) {
   const command = params[0];
   if (command === 'books') return listBooks();
   if (command === 'borrow') return borrowBook(params.slice(1));
+  if (command === 'return') return returnBook(params.slice(1));
   return { code: 1, errors: USAGE };
 }
 
